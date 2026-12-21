@@ -7,7 +7,7 @@
 [![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue)](LICENSE)
 ![Windows 10 y 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)
 
-Carvis es un asistente de IA para Windows que funciona **entero en tu PC**. Se abre con **Alt+Espacio**, contesta con un modelo local de [Ollama](https://ollama.com) y puede hacer cosas por ti, siempre preguntándote antes de cambiar nada. No usa APIs de pago y tus datos no salen del equipo.
+Carvis es un asistente para Windows. Pulsa **Alt+Espacio** para consultar tus documentos o solicitar una acción. La inferencia se ejecuta en tu equipo si usas un modelo local de [Ollama](https://ollama.com). Las descargas y las integraciones externas pueden usar la red. Revisa los permisos antes de conectar servidores MCP o complementos.
 
 ![Carvis en Windows 11](docs/screenshot.png)
 
@@ -27,17 +27,17 @@ Carvis es un asistente de IA para Windows que funciona **entero en tu PC**. Se a
 ## Instalar
 
 1. Instala [Ollama](https://ollama.com/download). El asistente de Carvis también puede instalarlo por ti con winget.
-2. Descarga `CarvisApp-win-Setup.exe` de la [última versión](https://github.com/carvima07eng-dot/Carvis/releases/latest) y ábrelo. No pide permisos de administrador.
+2. Descarga `CarvisApp-win-Setup.exe` de la [última versión](https://github.com/carvima07eng-dot/Carvis/releases/latest) y comprueba su procedencia antes de abrirlo. No requiere permisos de administrador.
 3. Sigue el asistente de primer arranque: comprueba Ollama, descarga los modelos, te pregunta qué carpetas leer y prueba el atajo.
 
-> El instalador aún no está firmado. Si Windows SmartScreen avisa, pulsa «Más información» → «Ejecutar de todas formas».
+> El instalador de la versión 1.1.0 no lleva firma digital. Compara el resultado de `Get-FileHash .\CarvisApp-win-Setup.exe -Algorithm SHA256` en PowerShell con el SHA-256 del mismo archivo en GitHub Releases. Si no puedes verificarlo, el valor difiere o Windows avisa, no lo ejecutes. Puedes revisar y compilar el código siguiendo la sección de desarrollo.
 
 Todo lo demás (atajos, comandos como `/liberar`, voz, capturas, ajustes y privacidad) está en el **[manual de usuario](docs/MANUAL.md)**. Si algo no va, mira [solución de problemas](docs/TROUBLESHOOTING.md).
 
 ## Seguridad y privacidad
 
 - Lo que cambia algo se confirma. Borrar, apagar y ejecutar scripts preguntan siempre.
-- El texto que viene de webs o documentos se marca como **origen externo** y nunca puede dar órdenes.
+- El texto que viene de webs o documentos se marca como **origen externo** para distinguirlo de tus instrucciones.
 - Las funciones menos maduras (PowerShell, servidores MCP, complementos, escucha continua) están en **Ajustes → Experimental** y vienen apagadas.
 
 Los detalles están en [SECURITY.md](SECURITY.md).
