@@ -7,7 +7,7 @@
 [![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 ![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)
 
-Carvis is a local-first AI assistant for Windows that runs **entirely on your PC**. It opens with **Alt+Space**, answers with a local model from [Ollama](https://ollama.com) and can act on your machine, always asking first before changing anything. No paid APIs, and your data never leaves the device.
+Carvis is a Windows desktop assistant. Press **Alt+Space** to ask about a document or request an action. Inference runs on your PC when you select a local [Ollama](https://ollama.com) model. Downloads and optional integrations can use the network. Review permissions before connecting MCP servers or plugins.
 
 ![Carvis on Windows 11](docs/screenshot.png)
 
@@ -27,17 +27,17 @@ Carvis is a local-first AI assistant for Windows that runs **entirely on your PC
 ## Install
 
 1. Install [Ollama](https://ollama.com/download). The Carvis setup can also install it for you with winget.
-2. Download `CarvisApp-win-Setup.exe` from the [latest release](https://github.com/carvima07eng-dot/Carvis/releases/latest) and run it. No administrator rights required.
+2. Download `CarvisApp-win-Setup.exe` from the [latest release](https://github.com/carvima07eng-dot/Carvis/releases/latest) and verify it before opening. No administrator rights required.
 3. Follow the first-run wizard: it checks Ollama, downloads the models, asks which folders it may read and lets you try the shortcut.
 
-> The installer is not code-signed yet. If Windows SmartScreen warns, choose "More info" → "Run anyway".
+> The 1.1.0 installer is unsigned. Run `Get-FileHash .\CarvisApp-win-Setup.exe -Algorithm SHA256` in PowerShell and compare the result with the SHA-256 for the same asset on GitHub Releases. If you cannot verify it, the values differ or Windows warns you, stop. You can review and build the source using the development instructions below.
 
 Everything else — shortcuts, commands such as `/liberar`, voice, screenshots, settings and privacy — is in the **[user manual](docs/MANUAL.md)** (currently in Spanish). If something fails, see [troubleshooting](docs/TROUBLESHOOTING.md).
 
 ## Security and privacy
 
 - Anything that changes something is confirmed first. Deleting, shutting down and running scripts always ask.
-- Text that comes from websites or documents is marked as **external origin** and can never give orders.
+- Text that comes from websites or documents is marked as **external origin** to distinguish it from your instructions.
 - The less mature features (PowerShell, MCP servers, plugins, always-on listening) live in **Settings → Experimental** and ship switched off.
 
 Details are in [SECURITY.md](SECURITY.md).
