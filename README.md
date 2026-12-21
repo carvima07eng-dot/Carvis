@@ -1,50 +1,50 @@
 # Carvis
 
+**English** | [Español](README.es.md)
+
 [![CI](https://github.com/carvima07eng-dot/Carvis/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/carvima07eng-dot/Carvis/actions/workflows/ci.yml)
-[![Última versión](https://img.shields.io/github/v/release/carvima07eng-dot/Carvis?label=versi%C3%B3n)](https://github.com/carvima07eng-dot/Carvis/releases/latest)
-[![Licencia MIT](https://img.shields.io/badge/licencia-MIT-blue)](LICENSE)
-![Windows 10 y 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)
+[![Latest release](https://img.shields.io/github/v/release/carvima07eng-dot/Carvis)](https://github.com/carvima07eng-dot/Carvis/releases/latest)
+[![MIT license](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
+![Windows 10 and 11](https://img.shields.io/badge/Windows-10%20%7C%2011-0078D4)
 
-Carvis es un asistente de IA para Windows que funciona **entero en tu PC**. Se abre con **Alt+Espacio**, contesta con un modelo local de [Ollama](https://ollama.com) y puede hacer cosas por ti, siempre preguntándote antes de cambiar nada. No usa APIs de pago y tus datos no salen del equipo.
+Carvis is a local-first AI assistant for Windows that runs **entirely on your PC**. It opens with **Alt+Space**, answers with a local model from [Ollama](https://ollama.com) and can act on your machine, always asking first before changing anything. No paid APIs, and your data never leaves the device.
 
-![Carvis en Windows 11](docs/screenshot.png)
+![Carvis on Windows 11](docs/screenshot.png)
 
-![Demo: crear una carpeta y preguntar algo](docs/screenshots/demo.gif)
+## What it does
 
-## Qué hace
+- **Talks with you** — streaming answers with formatting and code. History is stored encrypted, and you can use your voice (Whisper and Piper, also local).
+- **Searches your notes** — reads your PDF, Word, Excel and PowerPoint files and answers citing the file and the page each fact comes from.
+- **Organises your day** — reminders, timers and routines ("study mode" opens VS Code and your notes folder, then lowers the volume).
+- **Looks at your screen** — capture a region and ask what the error says, or copy its text with OCR. It also handles files, programs, windows, volume and music, and almost everything can be undone.
 
-- **Habla contigo** con respuestas en streaming, formato y código. Guarda el historial cifrado y puedes usarlo con la voz (Whisper y Piper, también en local).
-- **Busca en tus apuntes**: lee tus PDF, Word, Excel y PowerPoint y te contesta diciendo de qué archivo y de qué página sale cada cosa.
-- **Te organiza el día** con recordatorios, temporizadores y rutinas ("modo estudio" = abrir VS Code, la carpeta de apuntes y bajar el volumen).
-- **Mira tu pantalla**: captura una zona y pregúntale qué error sale, o copia su texto con OCR. Además maneja archivos, programas, ventanas, volumen y música, y casi todo se puede deshacer.
+## Requirements
 
-## Requisitos
+- 64-bit Windows 10 or 11. Windows 11 uses the Mica backdrop.
+- An NVIDIA GPU with 8 GB of VRAM or more (12 GB recommended). It runs without a GPU, but much slower.
+- About 7 GB of disk for the models. Voice adds 0.5–2 GB; vision adds 6 GB.
 
-- Windows 10 u 11 de 64 bits. En Windows 11 se usa el fondo Mica.
-- Gráfica NVIDIA con 8 GB de VRAM o más (recomendado 12 GB). Sin gráfica funciona, pero mucho más lento.
-- Unos 7 GB de disco para los modelos. La voz ocupa 0,5–2 GB más y la visión, 6 GB más.
+## Install
 
-## Instalar
+1. Install [Ollama](https://ollama.com/download). The Carvis setup can also install it for you with winget.
+2. Download `CarvisApp-win-Setup.exe` from the [latest release](https://github.com/carvima07eng-dot/Carvis/releases/latest) and run it. No administrator rights required.
+3. Follow the first-run wizard: it checks Ollama, downloads the models, asks which folders it may read and lets you try the shortcut.
 
-1. Instala [Ollama](https://ollama.com/download). El asistente de Carvis también puede instalarlo por ti con winget.
-2. Descarga `CarvisApp-win-Setup.exe` de la [última versión](https://github.com/carvima07eng-dot/Carvis/releases/latest) y ábrelo. No pide permisos de administrador.
-3. Sigue el asistente de primer arranque: comprueba Ollama, descarga los modelos, te pregunta qué carpetas leer y prueba el atajo.
+> The installer is not code-signed yet. If Windows SmartScreen warns, choose "More info" → "Run anyway".
 
-> El instalador aún no está firmado. Si Windows SmartScreen avisa, pulsa «Más información» → «Ejecutar de todas formas».
+Everything else — shortcuts, commands such as `/liberar`, voice, screenshots, settings and privacy — is in the **[user manual](docs/MANUAL.md)** (currently in Spanish). If something fails, see [troubleshooting](docs/TROUBLESHOOTING.md).
 
-Todo lo demás (atajos, comandos como `/liberar`, voz, capturas, ajustes y privacidad) está en el **[manual de usuario](docs/MANUAL.md)**. Si algo no va, mira [solución de problemas](docs/TROUBLESHOOTING.md).
+## Security and privacy
 
-## Seguridad y privacidad
+- Anything that changes something is confirmed first. Deleting, shutting down and running scripts always ask.
+- Text that comes from websites or documents is marked as **external origin** and can never give orders.
+- The less mature features (PowerShell, MCP servers, plugins, always-on listening) live in **Settings → Experimental** and ship switched off.
 
-- Lo que cambia algo se confirma. Borrar, apagar y ejecutar scripts preguntan siempre.
-- El texto que viene de webs o documentos se marca como **origen externo** y nunca puede dar órdenes.
-- Las funciones menos maduras (PowerShell, servidores MCP, complementos, escucha continua) están en **Ajustes → Experimental** y vienen apagadas.
+Details are in [SECURITY.md](SECURITY.md).
 
-Los detalles están en [SECURITY.md](SECURITY.md).
+## Development
 
-## Desarrollo
-
-Necesitas el [SDK de .NET 8](https://dotnet.microsoft.com/download/dotnet/8.0).
+You need the [.NET 8 SDK](https://dotnet.microsoft.com/download/dotnet/8.0).
 
 ```powershell
 git clone https://github.com/carvima07eng-dot/Carvis.git
@@ -53,12 +53,12 @@ dotnet run --project src/Carvis.App
 dotnet test
 ```
 
-- [CONTRIBUTING.md](CONTRIBUTING.md): cómo proponer cambios, estilo y sistema de diseño.
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): cómo está hecho y cómo añadir una herramienta.
-- [docs/PERFORMANCE.md](docs/PERFORMANCE.md): métricas, uso de la gráfica y modelo multimodal.
-- Evaluación con el modelo real (80 frases, informe por categoría): `dotnet run --project tests/Carvis.Evals -- --report informe.md`
+- [CONTRIBUTING.md](CONTRIBUTING.md): how to propose changes, style and the design system.
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): how it is built and how to add a tool.
+- [docs/PERFORMANCE.md](docs/PERFORMANCE.md): metrics, GPU usage and the multimodal model.
+- Evaluation against the real model (80 sentences, per-category report): `dotnet run --project tests/Carvis.Evals -- --report report.md`
 - [CHANGELOG.md](CHANGELOG.md) · [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md)
 
-## Licencia
+## License
 
-[MIT](LICENSE) © 2026 Carlos Vidal Marín. Las licencias de las bibliotecas, los modelos y las voces están en [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Ojo: algunas voces de Piper solo permiten uso no comercial.
+[MIT](LICENSE) © 2026 Carlos Vidal Marín. Library, model and voice licenses are listed in [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md). Note: some Piper voices are licensed for non-commercial use only.

@@ -37,7 +37,7 @@ Una versión para que Carvis parezca y funcione como un producto de Windows 11.
 - Cliente MCP (stdio y HTTP), experimental. Cada servidor tiene su permiso: *Preguntar siempre* o *Lecturas sin preguntar*. Su estado sale en Ajustes.
 
 **Repositorio**
-- Acciones de GitHub sin Node 20, licencia MIT, revisión de licencias de terceros, README nuevo con demo, CONTRIBUTING.md y formularios de issues.
+- Acciones de GitHub sin Node 20, licencia MIT, revisión de licencias de terceros, README nuevo en inglés (`README.md`) y español (`README.es.md`), sin capturas del entorno de pruebas, CONTRIBUTING.md y formularios de issues.
 
 ## 1.0.0
 
